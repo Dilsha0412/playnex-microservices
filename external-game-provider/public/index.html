@@ -1,19 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Car Race Game (External Provider)</title>
     <style>
-        body { margin: 0; padding: 0; background: #222; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
-        #gameCanvas { background: #333; border-left: 5px solid #fff; border-right: 5px solid #fff; box-shadow: 0 0 20px rgba(0,0,0,0.8); }
-        .ui { position: absolute; top: 20px; left: 20px; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 4px #000; }
-        #overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; }
-        h1 { margin: 0 0 20px 0; font-size: 48px; color: #00fff0; text-shadow: 0 0 10px rgba(0,255,240,0.5); }
-        button { padding: 15px 30px; font-size: 20px; font-weight: bold; background: #00fff0; color: #111; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
-        button:hover { background: #fff; box-shadow: 0 0 15px #00fff0; transform: scale(1.05); }
+        body {
+            margin: 0;
+            padding: 0;
+            background: #222;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #gameCanvas {
+            background: #333;
+            border-left: 5px solid #fff;
+            border-right: 5px solid #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        h1 {
+            margin: 0 0 20px 0;
+            font-size: 48px;
+            color: #00fff0;
+            text-shadow: 0 0 10px rgba(0, 255, 240, 0.5);
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            background: #00fff0;
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #fff;
+            box-shadow: 0 0 15px #00fff0;
+            transform: scale(1.05);
+        }
     </style>
 </head>
+
 <body>
 
     <div class="ui" id="scoreDisplay">Score: 0</div>
@@ -65,7 +128,6 @@
             finalScoreText.style.display = 'block';
             startBtn.innerText = 'PLAY AGAIN';
 
-            // IMPORTANT: Send score to the parent window (the platform)
             // This is how real external games report scores back via iframe postMessage
             if (window.parent && window.parent !== window) {
                 window.parent.postMessage({
@@ -99,7 +161,7 @@
 
             // Draw Road Lines
             ctx.fillStyle = '#555';
-            for(let i=0; i<600; i+=60) {
+            for (let i = 0; i < 600; i += 60) {
                 ctx.fillRect(195, i + (score % 60), 10, 30);
             }
 
@@ -107,7 +169,7 @@
             ctx.fillStyle = '#00fff0';
             ctx.fillRect(car.x, car.y, car.width, car.height);
             ctx.fillStyle = '#222';
-            ctx.fillRect(car.x + 10, car.y + 10, car.width - 20, 20); // window
+            ctx.fillRect(car.x + 10, car.y + 10, car.width - 20, 20);
 
             // Draw Obstacles & Check Collision
             ctx.fillStyle = '#ff007f';
@@ -135,4 +197,5 @@
         }
     </script>
 </body>
+
 </html>

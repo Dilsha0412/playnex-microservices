@@ -8,7 +8,7 @@ export const useNotification = () => {
 
 export const NotificationProvider = ({ children }) => {
     const [toasts, setToasts] = useState([]);
-    const [confirmModal, setConfirmModal] = useState(null); // { message, title, options, resolve }
+    const [confirmModal, setConfirmModal] = useState(null);
 
     const showToast = useCallback((message, type = 'success') => {
         const id = Date.now() + Math.random().toString(36).substr(2, 9);
@@ -30,7 +30,7 @@ export const NotificationProvider = ({ children }) => {
                 options: {
                     confirmText: 'Confirm',
                     cancelText: 'Cancel',
-                    type: 'info', // 'info' or 'danger'
+                    type: 'info',
                     ...options
                 },
                 resolve: (val) => {
@@ -219,14 +219,14 @@ export const NotificationProvider = ({ children }) => {
             {/* Toasts Render Container */}
             <div className="playnex-toast-container">
                 {toasts.map((toast) => (
-                    <div 
-                        key={toast.id} 
+                    <div
+                        key={toast.id}
                         className={`playnex-toast playnex-toast-${toast.type}`}
                     >
                         <div className="playnex-toast-content">
                             {toast.message}
                         </div>
-                        <button 
+                        <button
                             className="playnex-toast-close"
                             onClick={() => dismissToast(toast.id)}
                         >
@@ -239,11 +239,11 @@ export const NotificationProvider = ({ children }) => {
             {/* Confirm Modal Overlay */}
             {confirmModal && (
                 <div className="playnex-modal-overlay">
-                    <div 
+                    <div
                         className="playnex-modal-panel"
                         style={{
-                            border: confirmModal.options.type === 'danger' 
-                                ? '1px solid rgba(255, 60, 0, 0.4)' 
+                            border: confirmModal.options.type === 'danger'
+                                ? '1px solid rgba(255, 60, 0, 0.4)'
                                 : '1px solid rgba(255, 85, 0, 0.4)',
                             boxShadow: confirmModal.options.type === 'danger'
                                 ? '0 0 30px rgba(255, 60, 0, 0.15)'
@@ -254,7 +254,7 @@ export const NotificationProvider = ({ children }) => {
                             <span className="playnex-modal-title">
                                 {confirmModal.options.type === 'danger' ? '⚠️' : '❓'} {confirmModal.title}
                             </span>
-                            <button 
+                            <button
                                 style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.2rem' }}
                                 onClick={() => confirmModal.resolve(false)}
                             >
@@ -265,17 +265,17 @@ export const NotificationProvider = ({ children }) => {
                             {confirmModal.message}
                         </div>
                         <div className="playnex-modal-footer">
-                            <button 
-                                className="btn-secondary" 
+                            <button
+                                className="btn-secondary"
                                 style={{ padding: '8px 16px', fontSize: '0.9rem' }}
                                 onClick={() => confirmModal.resolve(false)}
                             >
                                 {confirmModal.options.cancelText}
                             </button>
-                            <button 
+                            <button
                                 className={confirmModal.options.type === 'danger' ? 'btn-danger' : 'btn-primary'}
-                                style={{ 
-                                    padding: '8px 16px', 
+                                style={{
+                                    padding: '8px 16px',
                                     fontSize: '0.9rem',
                                     backgroundColor: confirmModal.options.type === 'danger' ? 'var(--color-pink)' : 'var(--color-cyan)',
                                     borderColor: confirmModal.options.type === 'danger' ? 'var(--color-pink)' : 'var(--color-cyan)',

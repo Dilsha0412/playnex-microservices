@@ -27,9 +27,9 @@ const BracketPage = () => {
     // States for Match API Telemetry Simulation Modal
     const [showApiModal, setShowApiModal] = useState(false);
     const [apiModalData, setApiModalData] = useState(null);
-    const [apiFetchStatus, setApiFetchStatus] = useState('idle'); // 'idle' | 'fetching' | 'success'
+    const [apiFetchStatus, setApiFetchStatus] = useState('idle');
     const [apiLogs, setApiLogs] = useState([]);
-    const [simulatedWinner, setSimulatedWinner] = useState(null); // 'A' or 'B'
+    const [simulatedWinner, setSimulatedWinner] = useState(null);
     const [simulatedStats, setSimulatedStats] = useState(null);
     const [dbMatches, setDbMatches] = useState([]);
 
@@ -53,7 +53,7 @@ const BracketPage = () => {
             console.log("[BracketPage] URL gameId param:", gameId);
             const response = await tournamentService.getAll();
             console.log("[BracketPage] Tournaments returned by backend:", response.data);
-            
+
             // Intentionally removed auto-redirect to latest tournament to show empty state for new users
 
             const found = response.data.find(t => t._id === gameId);
@@ -401,7 +401,7 @@ const BracketPage = () => {
             if (gameId === 'csgo' || !tournament) {
                 const allTournaments = await tournamentService.getAll();
                 const existing = allTournaments.data.find(t => t.name === 'Counter Strike Global Offensive Fall Major');
-                
+
                 if (existing) {
                     targetId = existing._id;
                 } else {
@@ -478,12 +478,12 @@ const BracketPage = () => {
             }
             playerBId = playerBUser._id;
         }
-        
+
         // Open the Match Integration Hub simulator modal
-        setApiModalData({ 
-            matchIdLocal, 
-            matchStage, 
-            teamA, 
+        setApiModalData({
+            matchIdLocal,
+            matchStage,
+            teamA,
             teamB,
             playerAId,
             playerBId
@@ -753,7 +753,7 @@ const BracketPage = () => {
             ...(customFinal || finalMatches),
             ...(customLosers || losersMatches)
         ];
-        
+
         allPlayedMatches.forEach(m => {
             if (m.winner) {
                 // Team A
@@ -859,8 +859,8 @@ const BracketPage = () => {
             if (a.rankPos !== undefined) return -1;
             if (b.rankPos !== undefined) return 1;
 
-            if (b.w !== a.w) return b.w - a.w; 
-            if (a.mp !== b.mp) return a.mp - b.mp; 
+            if (b.w !== a.w) return b.w - a.w;
+            if (a.mp !== b.mp) return a.mp - b.mp;
             return parseInt(b.wr) - parseInt(a.wr);
         });
 
@@ -893,7 +893,7 @@ const BracketPage = () => {
                 <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', maxWidth: '450px', marginBottom: '35px', lineHeight: '1.6' }}>
                     Welcome to the Tournaments Arena! Please select an active tournament from the Organize page to view its live bracket, standings, and match details.
                 </p>
-                <button 
+                <button
                     onClick={() => window.location.href = '/organizer'}
                     className="btn-primary"
                     style={{ padding: '14px 28px', fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '8px' }}
@@ -915,10 +915,10 @@ const BracketPage = () => {
             </div>
 
             {/* Hero Tournament Title */}
-            <div style={{ 
-                display: 'flex', 
-                justifyContent: 'space-between', 
-                alignItems: 'center', 
+            <div style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
                 marginBottom: '30px',
                 background: 'linear-gradient(90deg, rgba(255, 85, 0, 0.1) 0%, rgba(0, 0, 0, 0) 100%)',
                 padding: '24px',
@@ -944,7 +944,7 @@ const BracketPage = () => {
                     {registered ? (
                         <span className="badge badge-completed" style={{ padding: '8px 16px', fontSize: '0.9rem' }}>Registered</span>
                     ) : (
-                        <button 
+                        <button
                             onClick={handleJoinTournament}
                             className="btn-primary"
                             style={{ padding: '8px 16px', fontSize: '0.9rem' }}
@@ -952,13 +952,13 @@ const BracketPage = () => {
                             Join Tournament
                         </button>
                     )}
-                    
+
                     {/* Quick Add Player Selector */}
                     {tournament && tournament.players && tournament.players.length < tournament.maxPlayers && (
-                        <div style={{ 
-                            display: 'flex', 
-                            gap: '8px', 
-                            alignItems: 'center', 
+                        <div style={{
+                            display: 'flex',
+                            gap: '8px',
+                            alignItems: 'center',
                             background: 'rgba(255, 255, 255, 0.05)',
                             padding: '6px 12px',
                             borderRadius: '8px',
@@ -967,13 +967,13 @@ const BracketPage = () => {
                         }}>
                             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '600' }}>Quick Add {tournament && tournament.competitorType === 'teams' ? 'Team' : 'Player'}:</span>
                             <div style={{ position: 'relative', minWidth: '150px' }} ref={quickAddDropdownRef}>
-                                <div 
+                                <div
                                     onClick={() => setIsQuickAddDropdownOpen(!isQuickAddDropdownOpen)}
-                                    style={{ 
-                                        background: 'rgba(12, 8, 34, 0.8)', 
-                                        border: '1px solid var(--border-glass)', 
-                                        borderRadius: '4px', 
-                                        color: '#fff', 
+                                    style={{
+                                        background: 'rgba(12, 8, 34, 0.8)',
+                                        border: '1px solid var(--border-glass)',
+                                        borderRadius: '4px',
+                                        color: '#fff',
                                         padding: '4px 8px',
                                         fontSize: '0.8rem',
                                         cursor: 'pointer',
@@ -984,8 +984,8 @@ const BracketPage = () => {
                                     }}
                                 >
                                     <span>
-                                        {selectedQuickAddUser 
-                                            ? (availableUsers.find(u => u._id === selectedQuickAddUser)?.username || '-- Select --') 
+                                        {selectedQuickAddUser
+                                            ? (availableUsers.find(u => u._id === selectedQuickAddUser)?.username || '-- Select --')
                                             : '-- Select --'}
                                     </span>
                                     <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="3" style={{ transform: isQuickAddDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }}>
@@ -1050,7 +1050,7 @@ const BracketPage = () => {
                                     </div>
                                 )}
                             </div>
-                            <button 
+                            <button
                                 onClick={handleQuickAddPlayer}
                                 className="btn-success"
                                 style={{ padding: '4px 10px', fontSize: '0.8rem', height: '26px', boxShadow: 'none' }}
@@ -1064,9 +1064,9 @@ const BracketPage = () => {
             </div>
 
             {/* Tabs System */}
-            <div style={{ 
-                display: 'flex', 
-                borderBottom: '1px solid var(--border-glass)', 
+            <div style={{
+                display: 'flex',
+                borderBottom: '1px solid var(--border-glass)',
                 marginBottom: '30px',
                 gap: '4px'
             }}>
@@ -1102,14 +1102,14 @@ const BracketPage = () => {
                     {/* Stage Selector */}
                     {maxPlayersVal > 2 && (
                         <div style={{ display: 'flex', gap: '10px', marginBottom: '25px' }}>
-                            <button 
+                            <button
                                 className={selectedStage === 'winners' ? 'btn-primary' : 'btn-secondary'}
                                 onClick={() => setSelectedStage('winners')}
                                 style={{ padding: '8px 16px', fontSize: '0.85rem' }}
                             >
                                 Winners Bracket
                             </button>
-                            <button 
+                            <button
                                 className={selectedStage === 'losers' ? 'btn-primary' : 'btn-secondary'}
                                 onClick={() => setSelectedStage('losers')}
                                 style={{ padding: '8px 16px', fontSize: '0.85rem' }}
@@ -1120,8 +1120,8 @@ const BracketPage = () => {
                     )}
 
                     {/* Bracket visual tree wrapper */}
-                    <div className="glass-panel" style={{ 
-                        padding: '40px 20px', 
+                    <div className="glass-panel" style={{
+                        padding: '40px 20px',
                         overflowX: 'auto',
                         display: 'flex',
                         flexDirection: 'column',
@@ -1143,8 +1143,8 @@ const BracketPage = () => {
                                                 Round of 16 (Click to Simulate)
                                             </h3>
                                             {roundOf16Matches.map(m => (
-                                                <div 
-                                                    key={m.id} 
+                                                <div
+                                                    key={m.id}
                                                     onClick={() => handleSimulateMatch(m.id, `Match ${m.id}`, m.teamA, m.teamB)}
                                                     style={{
                                                         background: 'var(--bg-card)',
@@ -1178,8 +1178,8 @@ const BracketPage = () => {
                                                 Quarter Final
                                             </h3>
                                             {quarterMatches.map(m => (
-                                                <div 
-                                                    key={m.id} 
+                                                <div
+                                                    key={m.id}
                                                     onClick={() => handleSimulateMatch(m.id, 'Quarter Final', m.teamA, m.teamB)}
                                                     style={{
                                                         background: 'var(--bg-card)',
@@ -1213,8 +1213,8 @@ const BracketPage = () => {
                                                 Semi Final
                                             </h3>
                                             {semiMatches.map(m => (
-                                                <div 
-                                                    key={m.id} 
+                                                <div
+                                                    key={m.id}
                                                     onClick={() => handleSimulateMatch(m.id, 'Semi Final', m.teamA, m.teamB)}
                                                     style={{
                                                         background: 'var(--bg-card)',
@@ -1247,8 +1247,8 @@ const BracketPage = () => {
                                             Final
                                         </h3>
                                         {finalMatches.map(m => (
-                                            <div 
-                                                key={m.id} 
+                                            <div
+                                                key={m.id}
                                                 onClick={() => handleSimulateMatch(m.id, 'Final', m.teamA, m.teamB)}
                                                 style={{
                                                     background: 'linear-gradient(135deg, rgba(255, 85, 0, 0.1) 0%, rgba(255, 120, 0, 0.05) 100%)',
@@ -1285,8 +1285,8 @@ const BracketPage = () => {
                                             Losers Round 1
                                         </h3>
                                         {losersMatches.filter(m => m.id === 21 || m.id === 22).map(m => (
-                                            <div 
-                                                key={m.id} 
+                                            <div
+                                                key={m.id}
                                                 onClick={() => handleSimulateMatch(m.id, `Losers Round 1 (Match ${m.id - 20})`, m.teamA, m.teamB)}
                                                 style={{
                                                     background: 'var(--bg-card)',
@@ -1318,8 +1318,8 @@ const BracketPage = () => {
                                             Losers Round 2
                                         </h3>
                                         {losersMatches.filter(m => m.id === 23 || m.id === 24).map(m => (
-                                            <div 
-                                                key={m.id} 
+                                            <div
+                                                key={m.id}
                                                 onClick={() => handleSimulateMatch(m.id, `Losers Round 2 (Match ${m.id - 22})`, m.teamA, m.teamB)}
                                                 style={{
                                                     background: 'var(--bg-card)',
@@ -1351,8 +1351,8 @@ const BracketPage = () => {
                                             Losers Final
                                         </h3>
                                         {losersMatches.filter(m => m.id === 25).map(m => (
-                                            <div 
-                                                key={m.id} 
+                                            <div
+                                                key={m.id}
                                                 onClick={() => handleSimulateMatch(m.id, 'Losers Final', m.teamA, m.teamB)}
                                                 style={{
                                                     background: 'linear-gradient(135deg, rgba(255, 85, 0, 0.1) 0%, rgba(255, 120, 0, 0.05) 100%)',
@@ -1386,8 +1386,8 @@ const BracketPage = () => {
                                         Losers Final
                                     </h3>
                                     {losersMatches.filter(m => m.id === 21).map(m => (
-                                        <div 
-                                            key={m.id} 
+                                        <div
+                                            key={m.id}
                                             onClick={() => handleSimulateMatch(m.id, 'Losers Final', m.teamA, m.teamB)}
                                             style={{
                                                 background: 'linear-gradient(135deg, rgba(255, 85, 0, 0.1) 0%, rgba(255, 120, 0, 0.05) 100%)',
@@ -1427,7 +1427,7 @@ const BracketPage = () => {
                                     const m3 = maxPlayersVal === 4 ? losersMatches.find(l => l.id === 21) : losersMatches.find(l => l.id === 25);
                                     if (!m3) return null;
                                     return (
-                                        <div 
+                                        <div
                                             onClick={() => handleSimulateMatch(m3.id, 'Losers Final (3rd Place Playoff)', m3.teamA, m3.teamB)}
                                             style={{
                                                 width: '280px',
@@ -1499,10 +1499,10 @@ const BracketPage = () => {
             {activeTab === 'matches' && (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                     {scheduleMatches.map((match, i) => (
-                        <div 
-                            key={i} 
+                        <div
+                            key={i}
                             onClick={() => handleSimulateMatch(match.matchIndex, match.stage, match.teamA, match.teamB)}
-                            className="glass-card" 
+                            className="glass-card"
                             style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', cursor: 'pointer' }}
                         >
                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
@@ -1548,7 +1548,7 @@ const BracketPage = () => {
                         boxShadow: '0 0 40px rgba(255, 85, 0, 0.15)'
                     }}>
                         {/* Close button */}
-                        <button 
+                        <button
                             onClick={() => setShowApiModal(false)}
                             style={{
                                 position: 'absolute',
@@ -1589,14 +1589,14 @@ const BracketPage = () => {
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                                 <label style={{ fontSize: '0.9rem', fontWeight: '600', color: 'var(--text-muted)' }}>Simulate match scenario to retrieve from Developer API:</label>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                                    <button 
+                                    <button
                                         className="btn-primary"
                                         onClick={() => triggerApiSimulation('A')}
                                         style={{ padding: '14px', fontSize: '0.9rem' }}
                                     >
                                         Retrieve Win for {apiModalData.teamA}
                                     </button>
-                                    <button 
+                                    <button
                                         className="btn-secondary"
                                         onClick={() => triggerApiSimulation('B')}
                                         style={{ padding: '14px', fontSize: '0.9rem', border: '1px solid var(--color-pink)' }}
@@ -1665,17 +1665,17 @@ const BracketPage = () => {
                                 </table>
 
                                 <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '24px' }}>
-                                    <button 
-                                        type="button" 
-                                        className="btn-secondary" 
+                                    <button
+                                        type="button"
+                                        className="btn-secondary"
                                         onClick={() => setApiFetchStatus('idle')}
                                         style={{ padding: '10px 20px' }}
                                     >
                                         Re-sim
                                     </button>
-                                    <button 
-                                        type="button" 
-                                        className="btn-primary" 
+                                    <button
+                                        type="button"
+                                        className="btn-primary"
                                         onClick={handleConfirmSync}
                                         style={{ padding: '10px 24px' }}
                                     >
