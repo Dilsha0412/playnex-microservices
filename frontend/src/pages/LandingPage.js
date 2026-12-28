@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-/* ──────────────────────────── FAQ Data ──────────────────────────── */
+/* FAQ Data */
 const FAQ_ITEMS = [
     {
         q: 'How do I create a tournament?',
@@ -29,7 +29,7 @@ const FAQ_ITEMS = [
     }
 ];
 
-/* ────────────────────────── Quick-Link Data ─────────────────────── */
+/* Quick-Link Data */
 const QUICK_LINKS = [
     { icon: '📖', title: 'Getting Started', desc: 'New to PlayNex? Learn the basics.', path: '/register' },
     { icon: '🎮', title: 'Game Guides', desc: 'Tips, rules & supported titles.', path: '/home' },
@@ -37,15 +37,15 @@ const QUICK_LINKS = [
     { icon: '🏆', title: 'Tournaments Help', desc: 'Creating & joining tournaments.', path: '/tournaments' },
 ];
 
-/* ═══════════════════════════ COMPONENT ═══════════════════════════ */
+/* COMPONENT */
 const LandingPage = () => {
     const navigate = useNavigate();
 
-    /* ── Support panel state ── */
+    /* Support panel state */
     const [supportOpen, setSupportOpen] = useState(false);
     const [expandedFaq, setExpandedFaq] = useState(null);
     const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-    const [formStatus, setFormStatus] = useState(null); // null | 'sending' | 'sent' | 'error'
+    const [formStatus, setFormStatus] = useState(null);
 
     const toggleSupport = useCallback(() => setSupportOpen(prev => !prev), []);
     const toggleFaq = useCallback((i) => setExpandedFaq(prev => (prev === i ? null : i)), []);
@@ -66,7 +66,7 @@ const LandingPage = () => {
         }, 1200);
     };
 
-    /* ────────────────────── Inline Styles ────────────────────── */
+    /* Inline Styles */
     const containerStyle = {
         position: 'relative',
         width: '100vw',
@@ -85,8 +85,8 @@ const LandingPage = () => {
     const bgTextStyle = {
         position: 'absolute',
         fontWeight: '900',
-        color: '#ff5500', // Sleek orange color
-        opacity: '0.03', // Subtle background integration
+        color: '#ff5500',
+        opacity: '0.03',
         whiteSpace: 'nowrap',
         userSelect: 'none',
         pointerEvents: 'none',
@@ -231,7 +231,7 @@ const LandingPage = () => {
         transition: 'all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)'
     };
 
-    /* ── Support Panel Styles ── */
+    /* Support Panel Styles */
     const overlayStyle = {
         position: 'fixed',
         inset: 0,
@@ -385,7 +385,7 @@ const LandingPage = () => {
         marginTop: '6px',
     };
 
-    /* ────── Active Support nav link style ────── */
+    /* Active Support nav link style */
     const supportNavLinkStyle = {
         ...navLinkStyle,
         color: supportOpen ? '#ff5500' : navLinkStyle.color,
@@ -429,7 +429,7 @@ const LandingPage = () => {
                 </ul>
 
                 <div style={rightNavStyle}>
-                    <button 
+                    <button
                         onClick={() => navigate('/register')}
                         style={{
                             background: 'var(--color-cyan)',
@@ -456,10 +456,10 @@ const LandingPage = () => {
                     THE PLAYER-FIRST<br />
                     COMPETITIVE GAMING PLATFORM
                 </h1>
-                
+
                 <div style={ctaContainerStyle}>
-                    <button 
-                        style={ctaStartStyle} 
+                    <button
+                        style={ctaStartStyle}
                         onClick={() => navigate('/home')}
                         className="btn-cta-white"
                     >
@@ -471,12 +471,12 @@ const LandingPage = () => {
             {/* Empty footer area to align content perfectly like the mock */}
             <div style={{ height: '80px', width: '100%' }}></div>
 
-            {/* ═══════════ SUPPORT PANEL OVERLAY ═══════════ */}
+            {/* SUPPORT PANEL OVERLAY */}
             <div style={overlayStyle} onClick={toggleSupport} />
 
-            {/* ═══════════ SUPPORT SLIDE-OUT PANEL ═══════════ */}
+            {/* SUPPORT SLIDE-OUT PANEL */}
             <aside style={panelStyle} id="support-panel">
-                {/* ── Header ── */}
+                {/* Header */}
                 <div style={panelHeaderStyle}>
                     <div>
                         <div style={{ fontSize: '1.2rem', fontWeight: '800', letterSpacing: '0.02em' }}>
@@ -497,12 +497,12 @@ const LandingPage = () => {
                     </button>
                 </div>
 
-                {/* ── Body ── */}
+                {/* Body */}
                 <div style={panelBodyStyle}>
 
 
 
-                    {/* ── FAQ ── */}
+                    {/* FAQ */}
                     <div style={sectionTitleStyle}>Frequently Asked Questions</div>
                     {FAQ_ITEMS.map((item, i) => (
                         <div key={i} style={faqItemStyle(expandedFaq === i)}>
@@ -516,7 +516,7 @@ const LandingPage = () => {
                         </div>
                     ))}
 
-                    {/* ── Contact Form ── */}
+                    {/* Contact Form */}
                     <div style={sectionTitleStyle}>Send Us a Message</div>
                     <form onSubmit={handleFormSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
@@ -571,12 +571,12 @@ const LandingPage = () => {
                             onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
                         >
                             {formStatus === 'sending' ? '⏳ Sending...'
-                             : formStatus === 'sent' ? '✓ Message Sent!'
-                             : '🚀 Send Message'}
+                                : formStatus === 'sent' ? '✓ Message Sent!'
+                                    : '🚀 Send Message'}
                         </button>
                     </form>
 
-                    {/* ── Direct Contact ── */}
+                    {/* Direct Contact */}
                     <div style={sectionTitleStyle}>Or Reach Out Directly</div>
                     <div style={{
                         display: 'flex', gap: '12px', flexWrap: 'wrap',
